@@ -32,3 +32,5 @@ The layout uses CSS selectors that depend on the presence of DOM elements:
 Next.js's Activity feature preserves the route component in the DOM (via Cached Components) for navigation performance. This means the `data-conversation-open` attribute remains in the DOM tree even after navigating back to `/chat`, causing the CSS selector to continue matching and keeping the list hidden.
 
 This breaks the expected behavior where navigating back should hide the chat detail page and show the list again.
+
+Disabling the `cacheComponents` config makes the problem go away, but then again who wants that?
