@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# `next-bug-activity-preservation`
 
-## Getting Started
+(written by Sonnet and edited by me)
 
-First, run the development server:
+## The Bug
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Route preservation due to Activity caused by Cached Components makes the `<div data-conversation-open="">` element always stay in the DOM, causing the list to never reappear when navigating back.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Expected Behavior
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+On small screens:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. User sees the chat list
+2. User clicks on a chat → list hides, chat detail shows
+3. User navigates back to `/chat` → chat detail hides, list reappears
 
-## Learn More
+### Actual Behavior
 
-To learn more about Next.js, take a look at the following resources:
+On small screens:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. User sees the chat list
+2. User clicks on a chat → list hides, chat detail shows
+3. User navigates back to `/chat` → **chat detail stays mounted in the DOM, list remains hidden because `group-has-data-conversation-open/chat:hidden` still matches**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Technical Details
 
-## Deploy on Vercel
+The layout uses CSS selectors that depend on the presence of DOM elements:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `.group-has-data-conversation-open/chat:hidden` - hides the list when a chat is open
+- `.group-not-has-data-conversation-open/chat:hidden` - hides the detail when no chat is open
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js's Activity feature preserves the route component in the DOM (via Cached Components) for navigation performance. This means the `data-conversation-open` attribute remains in the DOM tree even after navigating back to `/chat`, causing the CSS selector to continue matching and keeping the list hidden.
+
+This breaks the expected behavior where navigating back should hide the chat detail page and show the list again.

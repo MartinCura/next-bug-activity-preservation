@@ -8,11 +8,14 @@ export default function ChatLayout({
 }) {
   return (
     <main className="flex h-screen group/chat divide-x divide-zinc-200 dark:divide-zinc-800">
-      {/* critical stuff for my bug that breaks because of preservation of DOM elements */}
-      <div className="flex-1 max-md:group-has-data-panel-open/chat:hidden">
+      {/* important part 1: CSS selectors that depend on the presence of DOM elements */}
+      <div className="flex-1 p-4 max-md:group-has-data-conversation-open/chat:hidden">
+        <span className="italic max-md:hidden">
+          Note: make the breakpoint smaller to see the problem.
+        </span>
         <ChatList />
       </div>
-      <div className="flex-1 max-md:group-not-has-data-panel-open/chat:hidden">
+      <div className="flex-1 max-md:group-not-has-data-conversation-open/chat:hidden">
         <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
       </div>
     </main>
@@ -21,10 +24,10 @@ export default function ChatLayout({
 
 export function ChatList() {
   return (
-    <ul className="flex flex-col gap-2 p-4 list-none overflow-y-auto h-full">
+    <ul className="flex md:mt-3 flex-col gap-2 list-none overflow-y-auto">
       {Array.from({ length: 10 }).map((_, index) => (
         <li key={index}>
-          <Link href={`/chat/${index + 1}`}>Chat {index + 1}</Link>
+          <Link href={`/chat/${index + 1}`} className="underline">Chat {index + 1}</Link>
         </li>
       ))}
     </ul>
