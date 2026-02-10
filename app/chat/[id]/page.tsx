@@ -8,11 +8,15 @@ export default async function ChatDetailPage(props: PageProps<"/chat/[id]">) {
   return (
     // important part 2: the DOM element that is used to determine the presence of the panel
     <ActivityProof
-      data-conversation-open=""
       className="p-4 flex flex-col gap-5"
+      data-conversation-open
+      data-foo="bar"
     >
       <Link href="/chat" className="rounded-md flex items-end gap-2">
-        <span className="text-3xl">←</span> Close
+        <ActivityProof as="span" className="text-3xl" data-chat-id={id}>
+          ←
+        </ActivityProof>{" "}
+        Close
       </Link>
       Opened chat {id}
     </ActivityProof>

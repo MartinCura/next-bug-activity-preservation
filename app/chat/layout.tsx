@@ -25,11 +25,20 @@ export default function ChatLayout({
 export function ChatList() {
   return (
     <ul className="flex md:mt-3 flex-col gap-2 list-none overflow-y-auto">
-      {Array.from({ length: 10 }).map((_, index) => (
-        <li key={index}>
-          <Link href={`/chat/${index + 1}`} className="underline">Chat {index + 1}</Link>
-        </li>
-      ))}
+      {Array.from({ length: 10 }).map((_, index) => {
+        const n = index + 1;
+        return (
+          <li key={n}>
+            <Link
+              href={`/chat/${n}`}
+              className="group-has-data-[chat-id=4]/chat:text-red-500 underline"
+            >
+              Chat {n}
+            </Link>
+            {n === 4 && " *"}
+          </li>
+        );
+      })}
     </ul>
   );
 }
