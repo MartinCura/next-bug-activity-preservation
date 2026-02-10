@@ -21,9 +21,9 @@ export function ActivityProof<T extends React.ElementType = "div">({
       return key;
     });
     return () => {
-      keys.forEach((key) => {
+      for (const key of keys) {
         node.removeAttribute(key);
-      });
+      }
     };
   }
 
